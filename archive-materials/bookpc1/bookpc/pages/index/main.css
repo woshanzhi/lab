@@ -1,0 +1,371 @@
+.content {
+  padding: 20px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  margin: 0 500px 0 15px;
+  font-size: 32px;
+}
+
+.header button {
+  margin-right: 10px;
+  padding: 5px 10px;
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  /* 主题颜色改为蓝色 */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.header button:hover {
+  background: linear-gradient(to top right, #ffe0b2, #b2ebf2);
+  /* 鼠标悬停时的深蓝色 */
+}
+
+.picker {
+  font-size: 20px;
+  margin: 10px auto 10px 0;
+  /* 增加了右边距 */
+  padding: 10px;
+  width: 350px;
+  height: auto;
+  border: 1px solid #333;
+  border-radius: 8px;
+  appearance: none;
+  text-align: center;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="black" height="30" viewBox="0 0 24 24" width="30" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+
+.main-content {
+  margin: 0 auto;
+  max-width: 1500px;
+}
+
+.machine-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.machine-item:hover {
+  transform: translateY(-5px);
+}
+
+.machine-info {
+  display: flex;
+  align-items: center;
+}
+
+.machine-id,
+.machine-os,
+.machine-status {
+  margin-right: 20px;
+}
+
+.machine-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.machine-actions button {
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  /* 主题颜色改为蓝色 */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.machine-actions button:hover {
+  background: linear-gradient(to top right, #ffe0b2, #b2ebf2);
+  /* 鼠标悬停时的深蓝色 */
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 15%;
+  height: 35%;
+}
+
+.modal-content h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #333;
+  /* 主题颜色改为蓝色 */
+}
+
+.modal-content input {
+  font-size: 20px;
+  margin: 10px auto;
+  padding: 10px;
+  width: 80%;
+  height: 10%;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.modal-content select {
+  font-size: 20px;
+  margin: 10px auto;
+  padding: 10px;
+  width: 88%;
+  height: 15%;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  appearance: none;
+  text-align: center;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="black" height="30" viewBox="0 0 24 24" width="30" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+
+.modal-content select option {
+  text-align: center;
+  display: block;
+}
+
+.modal-content button {
+  padding: 5px 10px;
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  /* 主题颜色改为蓝色 */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin: 10px auto;
+  width: 80%;
+}
+
+.modal-content button:hover {
+  background: linear-gradient(to top right, #ffe0b2, #b2ebf2);
+  /* 鼠标悬停时的深蓝色 */
+}
+
+.machine-more a {
+  color: #333;
+  /* 主题颜色改为蓝色 */
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.machine-more a:hover {
+  text-decoration: underline;
+}
+
+.machine-delete button {
+  color: #a61b29;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.machine-delete button:hover {
+  background-color: #eee;
+}
+
+.delete-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.delete-modal-content {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 15%;
+  height: auto;
+}
+
+.delete-modal-content h2 {
+  font-size: 25px;
+  margin-bottom: 15px;
+  color: #333;
+  /* 主题颜色改为蓝色 */
+}
+
+.delete-modal-content button {
+  padding: 5px 10px;
+  margin-top: 20px;
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  /* 主题颜色改为蓝色 */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin: 10px 5px;
+  width: auto;
+}
+
+.delete-modal-content button:hover {
+  background: linear-gradient(to top right, #ffe0b2, #b2ebf2);
+  /* 鼠标悬停时的深蓝色 */
+}
+
+.delete-modal-content p {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.edit-modal-content {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 15%;
+  height: auto;
+}
+
+.edit-modal-content h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #333;
+  /* 主题颜色改为蓝色 */
+}
+
+.edit-modal-content h3 {
+  font-size: 20px;
+  color: #333;
+  /* 主题颜色改为蓝色 */
+}
+
+/* 机器编号展示的样式 */
+.machine-id-display {
+  font-size: 16px;
+  /* 设置字体大小 */
+  color: #333;
+  /* 设置字体颜色 */
+  margin-bottom: 10px;
+  /* 与其他表单元素的间距 */
+}
+
+/* 如果需要为机器编号文本本身添加样式，可以添加以下样式 */
+.machine-id-text {
+  font-weight: bold;
+  /* 加粗文本 */
+  color: #333;
+  /* 设置文本颜色 */
+}
+
+.edit-modal-content select {
+  font-size: 20px;
+  margin: 10px auto;
+  padding: 10px;
+  width: 88%;
+  height: 15%;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  appearance: none;
+  text-align: center;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="black" height="30" viewBox="0 0 24 24" width="30" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+
+.edit-modal-content button {
+  padding: 5px 10px;
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  /* 主题颜色改为蓝色 */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin: 10px auto;
+  width: 80%;
+}
+
+.edit-modal-content button:hover {
+  background: linear-gradient(to top right, #ffe0b2, #b2ebf2);
+  /* 鼠标悬停时的深蓝色 */
+}
+
+.edit-modal-content select {
+  font-size: 20px;
+  margin: 10px auto;
+  padding: 10px;
+  width: 88%;
+  height: 15%;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  appearance: none;
+  text-align: center;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="black" height="30" viewBox="0 0 24 24" width="30" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+}
+
+.is-faulty {
+  color: red;
+  /* 故障状态显示为红色 */
+  font-weight: bold;
+  /* 加粗字体 */
+}
+
+.is-free {
+  color: green;
+  /* 空闲状态显示为绿色 */
+}
+
+.is-occupied {
+  color: orange;
+  /* 占用状态显示为橙色 */
+}

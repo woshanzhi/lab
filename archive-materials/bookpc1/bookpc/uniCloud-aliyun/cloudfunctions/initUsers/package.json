@@ -1,0 +1,7 @@
+{
+  "name": "initUsers",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

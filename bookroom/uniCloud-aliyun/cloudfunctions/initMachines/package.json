@@ -1,0 +1,7 @@
+{
+  "name": "initMachines",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

@@ -1,0 +1,132 @@
+/* 预约弹窗 */
+.booking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* 预约弹窗内容样式 */
+.booking-modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+/* 弹窗标题 */
+.booking-modal-content h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* 弹窗列表样式 */
+.details-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 18px;
+}
+
+.details-list li {
+  display: flex;
+  /* 确保每个列表项都作为 flex 容器 */
+  align-items: center;
+  /* 垂直居中对齐 */
+  justify-content: space-between;
+  /* 两端对齐 */
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.details-list li:last-child {
+  margin-bottom: 0;
+  /* 最后一个列表项不需要底部边距 */
+}
+
+.details-list label {
+  flex-shrink: 0;
+  /* 防止标签在小屏幕上被压缩 */
+  margin-right: 10px;
+  white-space: nowrap;
+  /* 防止标签文本换行 */
+}
+
+.details-list .detail-value {
+  flex-grow: 1;
+  /* 允许详情值占据剩余空间 */
+  text-align: right;
+  /* 将详情值文本对齐到右侧 */
+}
+
+/* 弹窗表格样式 */
+.booking-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.booking-table th {
+  background-color: #f7f7f7;
+}
+
+.details-list .detail-value {
+  flex-grow: 1;
+}
+
+.details-list input,
+.details-list span {
+  flex-grow: 1;
+}
+
+/* 弹窗表格样式 */
+.booking-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.booking-table th {
+  background-color: #f7f7f7;
+}
+
+/* 按钮样式 */
+.booking-modal-content button {
+  padding: 5px 10px;
+  margin-top: 10px;
+  background: linear-gradient(to top right, #b2ebf2, #ffe0b2);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+.booking-modal-content button:hover {
+  background: linear-gradient(to top right, #ffe0b2, #b2ebf2);
+}

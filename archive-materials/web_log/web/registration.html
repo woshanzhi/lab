@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>注册</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="main">
+  <div class="registration-container">
+    <div class="registration-image">
+      <figure><img src="images/registration-image.jpg" alt="registration image"></figure>
+      <a href="login.html" class="signup-image-link">已存在一个账户，立即登录</a>
+    </div>
+    <div class="registration-form">
+      <h2 class="form-title">注 册</h2>
+      <form action="registration" method="post" class="register-form" id="register-form">
+        <!-- User Name -->
+        <div class="form-group">
+          <label for="username"><i class="fas fa-user"></i></label>
+          <input type="text" name="username" id="username" placeholder="用户名" required />
+          <span class="error-message" id="username-error"></span> <!-- 添加此标签来显示错误消息 -->
+        </div>
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i></label>
+          <input type="text" name="email" id="email" placeholder="电子邮箱" required />
+          <span class="error-message" id="email-error"></span> <!-- 添加此标签来显示错误消息 -->
+        </div>
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password1"><i class="fas fa-lock"></i></label>
+          <input type="password" name="password1" id="password1" placeholder="密码" onkeyup="validatePassword();" required />
+          <i id="togglePassword1" class="fas fa-eye icon" onclick="togglePasswordVisibility('password1', 'togglePassword1');" style="cursor: pointer;"></i>
+          <span class="error-message" id="password1-error"></span> <!-- 添加此标签来显示错误消息 -->
+          <div class="content">
+            <p>Password must contains</p>
+            <!-- Add IDs to the list items for easy reference -->
+            <ul id="passwordCriteria" class="password-criteria">
+              <li id="minChar">至少8个字符</li>
+              <li id="number">至少一个数字 (0...9)</li>
+              <li id="lowercase">至少一个小写字母 (a...z)</li>
+              <li id="specialChar">至少一个特殊符号 (!...$)</li>
+              <li id="uppercase">至少一个大写符号 (A...Z)</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="password2"><i class="fas fa-lock"></i></label>
+          <input type="password" name="password2" id="password2" placeholder="再次确认密码" onkeyup="validatePassword();" required />
+          <i id="togglePassword2" class="fas fa-eye icon" onclick="togglePasswordVisibility('password2', 'togglePassword2');" style="cursor: pointer;"></i>
+          <span class="error-message" id="password2-error"></span> <!-- 添加此标签来显示错误消息 -->
+        </div>
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone_id"><i class="fas fa-phone"></i></label>
+          <input type="text" name="phone_id" id="phone_id" placeholder="电话号码" required />
+          <span class="error-message" id="phone_id-error"></span> <!-- 添加此标签来显示错误消息 -->
+        </div>
+        <!-- Terms and Conditions -->
+        <div class="form-group">
+          <input type="checkbox" name="remember-me" id="remember-me" class="agree-term" checked/>
+          <label for="remember-me" class="label-agree-term">我同意<a href="https://www.microsoft.com/zh-cn/servicesagreement/">《服务条款》</a>中的所有声明</label>
+          <span class="error-message" id="remember-me-error"></span> <!-- 添加此标签来显示错误消息 -->
+        </div>
+        <!-- Submit Button -->
+        <div class="form-group form-button">
+          <input type="submit" name="registration" id="registration" class="form-submit" value="注册" />
+        </div>
+<!--        <p>-->
+<!--          <% String message = (String) request.getAttribute("message"); %>-->
+<!--          <%= message != null ? message : "" %>-->
+<!--        </p>-->
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+
+</html>

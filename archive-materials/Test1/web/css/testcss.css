@@ -1,0 +1,327 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #e6f0fa; /* 更柔和的背景颜色 */
+    background-image: radial-gradient(closest-side, #ffffff, rgba(235, 105, 78, 0)),
+    radial-gradient(closest-side, #fadad3, rgba(243, 11, 164, 0)),
+    radial-gradient(closest-side, #edf9c8, rgba(254, 234, 131, 0)),
+    radial-gradient(closest-side, #c5f8f1, rgba(170, 142, 245, 0)),
+    radial-gradient(closest-side, #d6d3f8, rgba(248, 192, 147, 0));
+    background-size: 130vmax 130vmax, 80vmax 80vmax, 90vmax 90vmax, 110vmax 110vmax, 90vmax 90vmax;
+    background-position: -80vmax -80vmax, 60vmax -30vmax, 10vmax 10vmax, -30vmax -10vmax, 50vmax 50vmax;
+    background-repeat: no-repeat;
+    animation: 10s movement linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -2;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#logo {
+    position: fixed;
+    top: 80px;
+    left: 120px;
+    width: 100%;
+    justify-content: left;
+    text-align: left;
+    z-index: 3;
+    color: #343a40; /* 更深的颜色 */
+    font-size: 40px;
+    font-weight: bold;
+    text-shadow: 0 3px 3px rgba(10, 10, 10, 0.5),
+    0 5px 5px rgba(255, 255, 255, 0.3),
+    0 7px 7px rgba(255, 255, 255, 0.1);
+    letter-spacing: 2px;
+}
+
+.bubbles {
+    position: relative;
+    display: flex;
+    z-index: -1;
+}
+
+.bubbles span {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin: 0 4px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 10px #4fc3dc44,
+    0 0 45px #4fc3dc,
+    0 0 65px #4fc3dc;
+    animation: animate 50s linear infinite;
+    animation-duration: calc(250s / var(--i));
+}
+
+@keyframes animate {
+    0% {
+        transform: translateY(100vh) scale(0);
+    }
+    100% {
+        transform: translateY(-10vh) scale(1);
+    }
+}
+
+.bubbles span:nth-child(even) {
+    background: #fce388;
+    box-shadow: 0 0 0 10px rgb(245, 226, 207),
+    0 0 50px #f1e6e6,
+    0 0 100px #e8c4c4;
+}
+
+.content {
+    width: 460px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.table-wrapper {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.table th, .table td {
+    padding: 8px;
+    text-align: left; /* 调整表格文字对齐 */
+}
+
+.p1 {
+    color: #4169e1;
+    text-align: center;
+    font-size: 20px;
+    padding-top: 5px;
+}
+
+.cell1 {
+    text-align: right;
+    padding-right: 10px;
+    padding-top: 5px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.cell2 {
+    width: 360px;
+    height: 26px;
+    padding-left: 6px;
+    border-radius: 10px;
+    border: 1px solid #ccc; /* 添加边框 */
+}
+
+.cell4 {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.button-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    margin: 20px 0; /* 调整按钮与表格之间的间距 */
+}
+
+.button-wrapper input {
+    margin: 0 20px;
+}
+
+.cell3 {
+    width: 100px;
+    height: 35px;
+    color: #ffffff;
+    text-align: center;
+    line-height: 35px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #03a9f4, #f441a5, #eed720, #03a9f4);
+    background-size: 400% 100%;
+    box-shadow: 0 0 0 0 transparent;
+    transition: background-position 8.5s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: pointer;
+    align-self: center;
+}
+
+.cell3:hover {
+    background-position: 100% 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.cell3::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 25px;
+    background: inherit;
+    background-size: 400% 100%;
+    background-position: inherit;
+    filter: blur(10px);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease, background-position 8.5s ease;
+    pointer-events: none;
+}
+
+.cell3:hover::before {
+    opacity: 1;
+    background-position: 100% 0;
+}
+
+.cell3::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid transparent;
+    border-radius: 24px;
+    transition: border-color 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.cell3:hover::after {
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes glow {
+    0% {
+        background-position: 0%;
+    }
+    100% {
+        background-position: 400%;
+    }
+}
+
+.button-wrapper {
+    display: inline-block;
+    padding: 20px;
+    margin: 0 5px;
+}
+
+#footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #333;
+    color: #fff;
+    font-family: Arial;
+    font-size: 12px;
+    letter-spacing: 1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+#footer-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#footer-list a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+#footer-list a:hover {
+    text-decoration: underline;
+    color: #ccc;
+}
+
+#footer-text {
+    margin-top: 5px;
+}
+
+@keyframes movement {
+    0%, 100% {
+        background-size: 130vmax 130vmax, 80vmax 80vmax, 90vmax 90vmax, 110vmax 110vmax, 90vmax 90vmax;
+        background-position: -80vmax -80vmax, 60vmax -30vmax, 10vmax 10vmax, -30vmax -10vmax, 50vmax 50vmax;
+    }
+    25% {
+        background-size: 100vmax 100vmax, 90vmax 90vmax, 100vmax 100vmax, 90vmax 90vmax, 60vmax 60vmax;
+        background-position: -60vmax -90vmax, 50vmax -40vmax, 0vmax -20vmax, -40vmax -20vmax, 40vmax 60vmax;
+    }
+    50% {
+        background-size: 80vmax 80vmax, 110vmax 110vmax, 80vmax 80vmax, 60vmax 60vmax, 80vmax 80vmax;
+        background-position: -50vmax -70vmax, 40vmax -30vmax, 10vmax 0vmax, 20vmax 10vmax, 30vmax 70vmax;
+    }
+    75% {
+        background-size: 90vmax 90vmax, 90vmax 90vmax, 100vmax 100vmax, 90vmax 90vmax, 70vmax 70vmax;
+        background-position: -50vmax -40vmax, 50vmax -30vmax, 20vmax 0vmax, -10vmax 10vmax, 40vmax 60vmax;
+    }
+}
+
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 5px;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* 添加错误消息的样式 */
+.error-messages {
+    color: red;
+    margin-top: 10px;
+    display: none;
+}
+
+/* 添加错误字段的样式 */
+.error-field {
+    border: 1px solid #ccc;
+}
+
+.error-field.error {
+    border-color: red;
+}

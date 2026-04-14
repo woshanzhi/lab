@@ -1,0 +1,122 @@
+body {
+    height: 100vh;
+    background-color: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('static/daitu1.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+.loginContainer {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.loginBox {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+#schoolTips {
+    margin-bottom: 20px;
+    color: #003B8E;
+    font-size: 40px;
+    font-weight: 700;
+    align-self: flex-start;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.goodsDetailTab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.goodsDetailTab.active {
+    border-bottom-color: #007bff;
+}
+
+.row {
+    margin-bottom: 20px;
+}
+
+.row label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.row input[type="text"],
+.row input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.btn-row {
+    text-align: center;
+}
+.ewm_box{position:fixed;right:10px;top:20%;background:#fff;border:8px solid #0b6abb;border-radius:12px;overflow:hidden;z-index:999;}
+.ewm_box .top_line{ width:30%; height:7px; margin:0 auto; background:#0b6abb; border-radius:4px;}
+.ewm_box .ewm_img_box{width:100px;height:auto;margin: 25px 20px 15px;}
+.ewm_box .ewm_img_box img{ display:block; width:100%;}
+.ewm_box p{font-size:14px;color:#999;line-height:1.5;text-align:center;margin-bottom: 20px;}
+.btn-submit {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #0056b3;
+}
+
+.wjmmLink {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.wjmmLink a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.wjmmLink a:hover {
+    text-decoration: underline;
+}
+
+.sidebar-content {
+    text-align: center;
+}

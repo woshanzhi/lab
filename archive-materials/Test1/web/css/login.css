@@ -1,0 +1,372 @@
+:root {
+    font-size: 15px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #95a9d6; /* 更柔和的蓝色背景 */
+    background-image: radial-gradient(closest-side, #ffffff, rgba(148, 210, 243, 0)),
+    radial-gradient(closest-side, #e0e8f9, rgba(154, 197, 243, 0)),
+    radial-gradient(closest-side, #c5d6f1, rgba(174, 196, 243, 0)),
+    radial-gradient(closest-side, #b0c4de, rgba(148, 183, 243, 0)),
+    radial-gradient(closest-side, #a4bdd8, rgba(137, 168, 243, 0));
+    background-size: 130vmax 130vmax, 80vmax 80vmax, 90vmax 90vmax, 110vmax 110vmax, 90vmax 90vmax;
+    background-position: -80vmax -80vmax, 60vmax -30vmax, 10vmax 10vmax, -30vmax -10vmax, 50vmax 50vmax;
+    background-repeat: no-repeat;
+    animation: 10s movement linear infinite;
+}
+
+body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.content {
+    width: 90vw;
+    height: 90vh;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+}
+
+.content .left {
+    flex: 1;
+    position: relative;
+}
+
+.content .left .sphere {
+    position: absolute;
+    left: 30%;
+    width: 90%;
+    z-index: 1;
+    animation: sphereAnimation 2s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease;
+}
+
+.content .left .people {
+    position: absolute;
+    left: -50%;
+    top: 20%;
+    width: 70%;
+    z-index: 2;
+}
+
+.content .left .p-animtion {
+    animation: peopleAnimation 2s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease;
+}
+
+.content .left .p-other-animtion {
+    animation-name: pOtherAnimation;
+    animation-direction: alternate;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-duration: 3s;
+}
+
+.content .left .s-animtion {
+    animation: sphereAnimation 2s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease;
+}
+
+.content .left .s-other-animtion {
+    animation-name: sOtherAnimation;
+    animation-direction: alternate;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-duration: 3s;
+}
+
+.content .right {
+    flex: 1;
+    position: relative;
+    z-index: 12;
+}
+
+.content .right .top {
+    width: 80%;
+    margin-left: 38px;
+    color: #3b5998; /* 深蓝色 */
+    font-size: 20px;
+    font-weight: 600;
+    font-family: "Century Gothic", Times, serif;
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    transform: translate(-50%, 0);
+}
+
+.content .right .top .top-item {
+    float: left;
+    width: 150px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 10px;
+    transition: 0.5s;
+}
+
+.content .right .top .top-item:hover {
+    border: 0;
+    background-color: #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: -20px 10px 32px 1px rgba(182, 183, 185, 0.37);
+}
+
+.content .right .form-wrapper {
+    width: 60%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center; /* 将文本居中 */
+}
+
+.content .right .form-wrapper h1 {
+    font-family: "Century Gothic", Times, serif;
+    margin: 30px 0;
+    text-align: center; /* 确保标题自身也居中 */
+}
+
+.content .right .form-wrapper .inputs {
+    display: block;
+    width: 100%;
+    height: 55px;
+    margin: 30px 0;
+    border-radius: 10px;
+    border: 0;
+    background-color: #d2dfee; /* 更柔和的浅蓝色背景 */
+    color: #505254; /* 深灰色 */
+    font-family: "Century Gothic", Times, serif;
+    outline: none;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 20px;
+}
+
+.form-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px; /* 根据需要调整间距 */
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center; /* 垂直对齐复选框和文本 */
+    cursor: pointer; /* 鼠标悬停时显示手形图标 */
+}
+
+.remember-checkbox {
+    margin-right: 5px; /* 复选框和标签之间的间距 */
+}
+
+.forgot-password-link {
+    font-size: 16px; /* 确保字体大小与“记住密码”一致 */
+    color: inherit; /* 继承父元素的字体颜色 */
+    text-decoration: none; /* 无下划线 */
+    transition: text-decoration 0.3s ease; /* 动画过渡效果 */
+    cursor: pointer; /* 鼠标悬停时显示手形图标 */
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline; /* 鼠标悬停时显示下划线 */
+    color: #0044cc; /* 鼠标悬停时的蓝色 */
+}
+
+/* 例如，下划线出现的动画 */
+@keyframes underline-animation {
+    0% {
+        text-decoration: none;
+    }
+    100% {
+        text-decoration: underline;
+    }
+}
+
+.content .right .form-wrapper .tips:hover {
+    /* 应用动画效果 */
+    animation: underline-animation 0.5s ease forwards;
+}
+
+.content .right .form-wrapper button {
+    width: 100%;
+    height: 50px;
+    background-color: #4460f1; /* 深蓝色按钮 */
+    border-radius: 10px;
+    font-size: 15px;
+    color: #fff;
+    border: 0;
+    font-weight: 600;
+    margin: 30px 0;
+    cursor: pointer;
+    box-shadow: -20px 28px 42px 0 rgba(62, 145, 255, 0.37);
+    font-family: "Century Gothic", Times, serif;
+    margin-bottom: 20px; /* 添加按钮与下方文本的间距 */
+}
+
+.register-prompt {
+    font-size: 16px; /* 根据需要调整字体大小 */
+    color: #666; /* 根据需要调整字体颜色 */
+    margin: 0; /* 移除默认的边距 */
+    padding: 10px 0; /* 根据需要添加内边距 */
+}
+
+.register-prompt .register-link {
+    color: #007bff; /* 链接颜色，可以根据设计更改 */
+    text-decoration: none; /* 移除下划线 */
+    transition: color 0.3s ease; /* 链接颜色变化的过渡效果 */
+}
+
+.register-prompt .register-link:hover {
+    color: #0056b3; /* 鼠标悬停时的链接颜色 */
+    text-decoration: underline; /* 鼠标悬停时显示下划线 */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.register-prompt {
+    animation: fadeIn 1s ease-in-out forwards; /* 应用动画效果 */
+}
+
+.content .right .form-wrapper .other-login .divider {
+    width: 100%;
+    margin: 20px 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.content .right .form-wrapper .other-login .divider .line {
+    display: inline-block;
+    max-width: 35%;
+    width: 35%;
+    flex: 1;
+    height: 1px;
+    background-color: #a2acb9; /* 更柔和的灰色线条 */
+}
+
+.content .right .form-wrapper .other-login .divider .divider-text {
+    vertical-align: middle;
+    margin: 0px 20px;
+    display: inline-block;
+    width: 150px;
+    color: #a2acb9; /* 更柔和的灰色文本 */
+    white-space: normal;
+}
+
+.content .right .form-wrapper .other-login .other-login-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content .right .form-wrapper .other-login .other-login-wrapper .other-login-item {
+    width: 70px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #334074; /* 深蓝色文本 */
+    margin: 0 10px;
+    transition: 0.4s;
+}
+
+.content .right .form-wrapper .other-login .other-login-wrapper .other-login-item img {
+    width: 40px;
+    height: 40px;
+    vertical-align: middle;
+}
+
+.content .right .form-wrapper .other-login .other-login-wrapper .other-login-item span {
+    vertical-align: middle;
+}
+
+.content .right .form-wrapper .other-login .other-login-wrapper .other-login-item:hover {
+    width: 80px;
+    height: 50%;
+    background-color: #fff;
+    border: 0;
+    box-shadow: -20px 10px 32px 1px rgba(182, 183, 185, 0.37);
+}
+
+@keyframes movement {
+    0%, 100% {
+        background-size: 130vmax 130vmax, 80vmax 80vmax, 90vmax 90vmax, 110vmax 110vmax, 90vmax 90vmax;
+        background-position: -80vmax -80vmax, 60vmax -30vmax, 10vmax 10vmax, -30vmax -10vmax, 50vmax 50vmax;
+    }
+    25% {
+        background-size: 100vmax 100vmax, 90vmax 90vmax, 100vmax 100vmax, 90vmax 90vmax, 60vmax 60vmax;
+        background-position: -60vmax -90vmax, 50vmax -40vmax, 0vmax -20vmax, -40vmax -20vmax, 40vmax 60vmax;
+    }
+    50% {
+        background-size: 80vmax 80vmax, 110vmax 110vmax, 80vmax 80vmax, 60vmax 60vmax, 80vmax 80vmax;
+        background-position: -50vmax -70vmax, 40vmax -30vmax, 10vmax 0vmax, 20vmax 10vmax, 30vmax 70vmax;
+    }
+    75% {
+        background-size: 90vmax 90vmax, 90vmax 90vmax, 100vmax 100vmax, 90vmax 90vmax, 70vmax 70vmax;
+        background-position: -50vmax -40vmax, 50vmax -30vmax, 20vmax 0vmax, -10vmax 10vmax, 40vmax 60vmax;
+    }
+}
+
+@keyframes sphereAnimation {
+    0% {
+        width: 10%;
+    }
+    100% {
+        width: 90%;
+        transform: translate(-30%, 5%);
+    }
+}
+
+@keyframes peopleAnimation {
+    0% {
+        width: 40%;
+    }
+    100% {
+        width: 70%;
+        transform: translate(90%, -10%);
+    }
+}
+
+@keyframes pOtherAnimation {
+    0% {
+        transform: translate(90%, -10%);
+    }
+    100% {
+        transform: translate(90%, -15%);
+    }
+}
+
+@keyframes sOtherAnimation {
+    0% {
+        transform: translate(-30%, 5%);
+    }
+    100% {
+        transform: translate(-30%, 10%);
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "updateMachines",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

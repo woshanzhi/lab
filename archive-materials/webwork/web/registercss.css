@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    font-family: "Microsoft YaHei";
+}
+
+body {
+    height: 100vh;
+    background-image: url("static/zhucubeij.jpg");
+    background-size: cover; /* Cover the entire background */
+    background-repeat: repeat; /* Tile the background image */
+}
+
+.a_r {
+    padding-left: 10px;
+    text-align: right;
+}
+
+form {
+    height: 100%;
+}
+
+table {
+    height: 70%;
+    width: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    backdrop-filter: blur(6px);
+    border: 0px solid white;
+    border-radius: 10px;
+}
+
+table:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+td {
+    padding-left: 10px;
+    text-align: left;
+    border-radius: 3px;
+}
+
+input {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    height: 20px;
+    padding: 5px;
+    width: auto;
+}
+
+.ct {
+    text-align: center;
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+input[type="submit"],
+input[type="reset"] {
+    height: 30px;
+    width: 100px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input:focus {
+    outline: 2px solid black;
+}

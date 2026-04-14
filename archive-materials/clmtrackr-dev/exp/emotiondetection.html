@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<title>Face tracker</title>
+	<meta charset="utf-8">
+	<link href="./styles/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="styles/Style.css" rel="stylesheet" type="text/css">
+	<script>
+		if (window.location.protocol == "file:") {
+			alert("You seem to be running this example directly from a file. Note that these examples only work when served from a server or localhost due to canvas cross-domain restrictions.");
+		} else if (window.location.hostname !== "localhost" && window.location.protocol !== "https:"){
+			window.location.protocol = "https";
+		}
+	</script>
+	<script type="text/javascript">
+
+		var _gaq = _gaq || [];
+		_gaq.push(['_setAccount', 'UA-32642923-1']);
+		_gaq.push(['_trackPageview']);
+
+		(function() {
+			var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+			ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+			var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+		})();
+
+	</script>
+</head>
+<body>
+<script src="./js/libs/utils.js"></script>
+<script src="../build/face_emotion.js"></script>
+<script src="../model/model_pca_20_svm.js"></script>
+<script src="./js/libs/Stats.js"></script>
+<script src="./js/libs/d3.min.js"></script>
+<script src="./js/emotion_classifier.js"></script>
+<script src="./js/emotionmodel.js"></script>
+<script src="./js/throttle.js"></script>
+<script src="./js/gendermodel.js"></script>
+<div class="head">
+	<img src="media/院徽.jpg" alt="">
+	<div class="title">
+		<p>基于面部追踪的实时音乐情绪侦探器</p>
+		<p>enjoy every emotion in each moment.</p>
+	</div>
+</div>
+<div id="content">
+	<div class="middle">
+		<div id="container">
+			<video id="videoel" width="500" height="400" preload="auto" loop playsinline autoplay>
+			</video>
+			<canvas id="overlay" width="500" height="400"></canvas>
+		</div>
+		<div class="musicPlayer">
+			<div class="changeTitle">
+				<p>正在显示
+					<p class="gender">女生</p>的歌单状态哦~按<button value="change" class="change">change</button>切换吧</p>
+			</div>
+			<div class="femalePlayer">
+				<div id="fmusic1">
+					<p>Sia - Unstoppable</p>
+					<audio id="femotion1" src="media/music/femotion1.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+				<div id="fmusic2">
+					<p>Bôa - Duvet</p>
+					<audio id="femotion2" src="media/music/femotion2.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+				<div id="fmusic3">
+					<p>Little Mix,Charlie Puth - Oops</p>
+					<audio id="femotion3" src="media/music/femotion3.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+				<div id="fmusic4">
+					<p>刘美麟 - 一千零一夜</p>
+					<audio id="femotion4" src="media/music/femotion4.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+			</div>
+			<div class="malePlayer">
+				<div id="mmusic1">
+					<p>VALORANT、Grabbitz - Die For You</p>
+					<audio id="memotion1" src="media/music/memotion1.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+				<div id="mmusic2">
+					<p>GenriX,CORBAL,Shiloh Dynasty - novocaine</p>
+					<audio id="memotion2" src="media/music/memotion2.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+				<div id="mmusic3">
+					<p>HENRY刘宪华 - MOONLIGHT</p>
+					<audio id="memotion3" src="media/music/memotion3.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+				<div id="mmusic4">
+					<p>Post Malone,Swae Lee - Sunflower (Spider-Man Into the Spider-Verse)</p>
+					<audio id="memotion4" src="media/music/memotion4.mp3" type="audio/mp3" loop="loop" controls></audio>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div id="emotion_container">
+		<div class="txt">
+			<div class="show">
+				<p>当前检测的性别是：</p>
+				<p class="showGender"></p>
+			</div>
+			<div class="accuracy">
+
+				<p class="showAccuracy">当前准确度：</p>
+				<p class="alert"></p>
+			</div>
+		</div>
+		<div class="chart">
+			<div id="emotion_icons">
+				<p class="emotion_icon" id="icon1"></p>
+				<p class="emotion_icon" id="icon2"></p>
+				<p class="emotion_icon" id="icon3"></p>
+				<p class="emotion_icon" id="icon4"></p>
+			</div>
+			<div id='emotion_chart'></div>
+		</div>
+		.
+	</div>
+	<div id="controls">
+		<input class="btn" type="button" value="wait, loading video" disabled="disabled" onclick="startVideo()" id="startbutton"></input>
+	</div>
+	<script>
+		var vid = document.getElementById('videoel');
+		var vid_width = vid.width;
+		var vid_height = vid.height;
+		var overlay = document.getElementById('overlay');
+		var overlayCC = overlay.getContext('2d');
+
+		let player=document.querySelector('.musicPlayer .change');
+		player.addEventListener('click',function (){
+			let txt=document.querySelector('.musicPlayer .changeTitle .gender');
+			let m=document.querySelector('.musicPlayer .malePlayer');
+			let f=document.querySelector('.musicPlayer .femalePlayer');
+			if (m.style.opacity === '1') {
+				txt.innerHTML='女生';
+				m.style.opacity = '0';
+				m.style.pointerEvents='none';
+				f.style.opacity = '1';
+				f.style.pointerEvents='auto';
+			} else {
+				txt.innerHTML='男生';
+				m.style.opacity = '1';
+				m.style.pointerEvents='auto';
+				f.style.opacity = '0';
+				f.style.pointerEvents='none';
+			}
+		});
+		function enablestart() {
+			var startbutton = document.getElementById('startbutton');
+			startbutton.value = "start";
+			startbutton.disabled = null;
+		}
+
+		function adjustVideoProportions() {
+			var proportion = vid.videoWidth/vid.videoHeight;
+			vid_width = Math.round(vid_height * proportion);
+			vid.width = vid_width;
+			overlay.width = vid_width;
+		}
+
+		var insertAltVideo = function(video) {
+			if (supports_video()) {
+				if (supports_webm_video()) {
+					video.src = "./media/cap12_edit.webm";
+				} else if (supports_h264_baseline_video()) {
+					video.src = "./media/cap12_edit.mp4";
+				} else {
+					return false;
+				}
+				return true;
+			} else return false;
+		}
+
+
+		function gumSuccess( stream ) {
+			if ("srcObject" in vid) {
+				vid.srcObject = stream;
+			} else {
+				vid.src = (window.URL && window.URL.createObjectURL(stream));
+			}
+			vid.onloadedmetadata = function() {
+				adjustVideoProportions();
+				vid.play();
+			}
+			vid.onresize = function() {
+				adjustVideoProportions();
+				if (trackingStarted) {
+					ctrack.stop();
+					ctrack.reset();
+					ctrack.start(vid);
+				}
+			}
+		}
+
+		function gumFail() {
+			insertAltVideo(vid);  //标记 这个地方到时候都改掉
+			alert("There was some problem trying to fetch video from your webcam. If you have a webcam, please make sure to accept when the browser asks for access to your webcam.");
+		}
+
+		navigator.getUserMedia = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia || navigator.msGetUserMedia;
+		window.URL = window.URL || window.webkitURL || window.msURL || window.mozURL;
+
+		if (navigator.mediaDevices) {
+			navigator.mediaDevices.getUserMedia({video : true}).then(gumSuccess).catch(gumFail);
+		} else if (navigator.getUserMedia) {
+			navigator.getUserMedia({video : true}, gumSuccess, gumFail);
+		} else {
+			alert("This demo depends on getUserMedia, which your browser does not seem to support. :(");
+		}
+
+		vid.addEventListener('canplay', enablestart, false);
+
+
+		pModel.shapeModel.nonRegularizedVectors.push(9);
+		pModel.shapeModel.nonRegularizedVectors.push(11);
+
+		var ctrack = new clm.tracker({useWebGL : true});
+		ctrack.init(pModel);
+		var trackingStarted = false;
+
+
+		function startVideo() {
+			vid.play();
+			ctrack.start(vid);
+			trackingStarted = true;
+			drawLoop();
+			alert();
+			// requestAnimationFrame(throttledDrawLoop);  // 节流
+		}
+
+		function alert(){
+			let score = ctrack.getScore().toFixed(4);
+			let alt = document.querySelector('.showAccuracy');
+			let alert = document.querySelector('.alert');
+			alt.innerHTML = '当前准确度： '+score;
+			if(score>0.7){
+				alert.innerHTML='当前准确度较高';
+			}
+			if(score<0.5){
+				alert.innerHTML='当前准确读较低，请保持人脸稳定';
+			}
+		}
+
+		let showGender = document.querySelector('.showGender');
+		function sg(){
+			if(gender === 'male'){
+				showGender.innerHTML='男性';
+			}else{
+				showGender.innerHTML='女性';
+			}
+		}
+		function updateDisplay(predictions) {
+			// 初始化或找到显示元素
+			let showGender = document.querySelector('.showGender');
+			function sg(){
+				if(gender === 'male'){
+					showGender.innerHTML='男性';
+				}else{
+					showGender.innerHTML='女性';
+				}
+			}
+			// 处理预测数据
+			preGender = gender;
+			predictions.forEach(function(pred) {
+				if((pred.value * 100).toFixed(2)>50) pred.emotion='male';
+				else pred.emotion='female';
+				gender=pred.emotion;
+				// if (pred.emotion === 'male' || pred.emotion === 'female') {
+				// 	genderDisplay.innerHTML = 'Detected Gender: ' + pred.emotion+' '+(pred.value * 100).toFixed(2);
+				// }
+			});
+		}
+		function drawLoop() {
+			requestAnimFrame(drawLoop);
+			// requestAnimationFrame(throttledDrawLoop);
+			overlayCC.clearRect(0, 0, vid_width, vid_height);
+			alert();
+			if (ctrack.getCurrentPosition()) {
+				ctrack.draw(overlay);
+			}
+			var cp = ctrack.getCurrentParameters();
+			let er = ec.meanPredict(cp);
+			let gr = gc.meanPredict(cp);
+			// console.log(gc,ec);
+			if (gr) {
+				updateDisplay(gr);
+			}
+			if (er) updateData(er);
+			let flag = (gender === 'male') ? 'm' : 'f';
+			if (gender !== preGender) {
+				sg();
+				musicsPlayed = [false, false, false, false, false];
+				musicPlayed = false;
+				let instantFlag = (preGender === 'male') ? 'm' : 'f';
+				for (let i = 0; i < er.length; i++) {
+					let musicElement = document.getElementById(instantFlag + 'emotion' + (i + 1));
+					document.getElementById('icon' + (i + 1)).style.visibility = 'hidden';
+					musicElement.pause();
+				}
+			}
+			for (let i = 0; i < er.length; i++) {
+				let musicElement = document.getElementById(flag + 'emotion' + (i + 1));
+				let playerElement = document.getElementById(flag + 'music' + (i + 1));
+				// console.log(playerElement)
+				if (er[i].value > 0.4) {
+					document.getElementById('icon' + (i + 1)).style.visibility = 'visible';
+					if (!musicPlayed) {
+						musicElement.play();
+						playerElement.classList.add('beenPlayed');
+						musicPlayed = true;
+						musicsPlayed[i] = true;
+					}
+				} else {
+					document.getElementById('icon' + (i + 1)).style.visibility = 'hidden';
+					musicElement.pause();
+					playerElement.classList.remove('beenPlayed');
+					if (musicsPlayed[i]) {
+						musicPlayed = false;
+						musicsPlayed[i] = false;
+					}
+				}
+			}
+		}
+
+		delete emotionModel['angry'];
+		delete emotionModel['fear'];
+		var ec = new emotionClassifier();
+		var gc = new emotionClassifier();
+		ec.init(emotionModel);
+		gc.init(genderModel);
+		var emotionData = ec.getBlank();
+		var gender = undefined;
+		var preGender = undefined;
+		var throttledDrawLoop = throttle(drawLoop, 0); // 按情况看要不要用节流
+
+		/************ d3 *****************/
+
+		var margin = {top : 20, right : 20, bottom : 10, left : 40},
+				width = 400 - margin.left - margin.right,
+				height = 100 - margin.top - margin.bottom;
+
+		var barWidth = 30;
+
+		var formatPercent = d3.format(".0%");
+
+		var x = d3.scale.linear()
+				.domain([0, ec.getEmotions().length]).range([margin.left, width+margin.left]);
+
+		var y = d3.scale.linear()
+				.domain([0,1]).range([0, height]);
+
+		var svg = d3.select("#emotion_chart").append("svg")
+				.attr("width", width + margin.left + margin.right)
+				.attr("height", height + margin.top + margin.bottom)
+
+		svg.selectAll("rect").
+		data(emotionData).
+		enter().
+		append("svg:rect").
+		attr("x", function(datum, index) { return x(index); }).
+		attr("y", function(datum) { return height - y(datum.value); }).
+		attr("height", function(datum) { return y(datum.value); }).
+		attr("width", barWidth).
+		attr("fill", "#2d578b");
+
+		svg.selectAll("text.labels").
+		data(emotionData).
+		enter().
+		append("svg:text").
+		attr("x", function(datum, index) { return x(index) + barWidth; }).
+		attr("y", function(datum) { return height - y(datum.value); }).
+		attr("dx", -barWidth/2).
+		attr("dy", "1.2em").
+		attr("text-anchor", "middle").
+		text(function(datum) { return datum.value;}).
+		attr("fill", "white").
+		attr("class", "labels");
+
+		svg.selectAll("text.yAxis").
+		data(emotionData).
+		enter().append("svg:text").
+		attr("x", function(datum, index) { return x(index) + barWidth; }).
+		attr("y", height).
+		attr("dx", -barWidth/2).
+		attr("text-anchor", "middle").
+		attr("style", "font-size: 12").
+		text(function(datum) { return datum.emotion;}).
+		attr("transform", "translate(0, 18)").
+		attr("class", "yAxis");
+
+		function updateData(data) {
+			// update
+			var rects = svg.selectAll("rect")
+					.data(data)
+					.attr("y", function(datum) { return height - y(datum.value); })
+					.attr("height", function(datum) { return y(datum.value); });
+			var texts = svg.selectAll("text.labels")
+					.data(data)
+					.attr("y", function(datum) { return height - y(datum.value); })
+					.text(function(datum) { return datum.value.toFixed(1);});
+
+			// enter
+			rects.enter().append("svg:rect");
+			texts.enter().append("svg:text");
+
+			// exit
+			rects.exit().remove();
+			texts.exit().remove();
+		}
+
+		/******** stats ********/
+
+		stats = new Stats();
+		stats.domElement.style.position = 'absolute';
+		stats.domElement.style.top = '0px';
+		document.getElementById('container').appendChild( stats.domElement );
+		var musicPlayed = false;
+		var musicsPlayed=[false,false,false,false,false]
+		// update stats on every iteration
+		document.addEventListener('clmtrackrIteration', function(event) {
+			stats.update();
+		}, false);
+
+	</script>
+</div>
+</body>
+</html>

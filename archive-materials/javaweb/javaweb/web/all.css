@@ -1,0 +1,8 @@
+.foot{
+    width: 620px;
+    height: 100px;
+    background: url("img/foot_bg.jpg") no-repeat;
+    position: relative;
+    margin-bottom: 100px;
+    bottom: 0;
+}

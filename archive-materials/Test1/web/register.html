@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>22计科4班张志豪</title>
+    <script language="JavaScript" src="register.js"></script>
+    <link rel="stylesheet" type="text/css" href="./css/testcss.css"/>
+    <!-- 在头部引入 Font Awesome CSS -->
+<!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">-->
+</head>
+<body>
+<div class="container">
+    <div id="logo">
+        日代千鹤
+    </div>
+    <div class="bubbles">
+        <span style="--i:11;"></span>
+        <span style="--i:12;"></span>
+        <span style="--i:24;"></span>
+        <span style="--i:10;"></span>
+        <span style="--i:14;"></span>
+        <span style="--i:23;"></span>
+        <span style="--i:18;"></span>
+        <span style="--i:16;"></span>
+        <span style="--i:19;"></span>
+        <span style="--i:20;"></span>
+        <span style="--i:22;"></span>
+        <span style="--i:25;"></span>
+        <span style="--i:18;"></span>
+        <span style="--i:21;"></span>
+        <span style="--i:15;"></span>
+        <span style="--i:13;"></span>
+        <span style="--i:26;"></span>
+        <span style="--i:17;"></span>
+        <span style="--i:13;"></span>
+        <span style="--i:28;"></span>
+        <span style="--i:11;"></span>
+        <span style="--i:12;"></span>
+        <span style="--i:24;"></span>
+        <span style="--i:10;"></span>
+        <span style="--i:14;"></span>
+        <span style="--i:23;"></span>
+        <span style="--i:18;"></span>
+        <span style="--i:16;"></span>
+        <span style="--i:19;"></span>
+        <span style="--i:20;"></span>
+        <span style="--i:22;"></span>
+        <span style="--i:25;"></span>
+        <span style="--i:18;"></span>
+        <span style="--i:21;"></span>
+        <span style="--i:15;"></span>
+        <span style="--i:13;"></span>
+        <span style="--i:26;"></span>
+    </div>
+    <div class="content">
+    <div class="table-wrapper">
+        <form action="register" method="post">
+            <table class="table">
+                <tr>
+                    <td class="p1" colspan="3" align="center" height="20">填写注册信息</td>
+                </tr>
+                <tr>
+                    <td class="cell1">用户名</td>
+                    <td><input class="cell2 error-field" type="text" name="username" placeholder="用户名由字母开头，后跟字母、数字，长度是2-10个字符！" data-error="#errorMessages"></td>
+                </tr>
+                <tr>
+                    <td class="cell1">密码</td>
+                    <td><input class="cell2 error-field" type="password" name="password" pattern="\d{6}" placeholder="设置登录密码，6位数字！" data-error="#errorMessages"></td>
+                </tr>
+                <tr>
+                    <td class="cell1">确认密码</td>
+                    <td><input class="cell2 error-field" type="password" name="password1" required placeholder="请再输入一次密码" data-error="#errorMessages"></td>
+                </tr>
+                <tr>
+                    <td class="cell1">性别</td>
+                    <td><input class="cell4" type="radio" name="userSex" value="男" checked>男
+                        <input class="cell4" type="radio" name="userSex" value="女" >女</td>
+                </tr>
+                <tr>
+                    <td class="cell1">年龄</td>
+                    <td><input class="cell2" type="number" min="18" max="30" name="userAge" required placeholder=""/></td>
+                </tr>
+                <tr>
+                    <td class="cell1">联系方式</td>
+                    <td><input class="cell2" type="tel" name="usertel" required placeholder="请填写您的常用联系电话，便于联系！"/></td>
+                </tr>
+                <tr>
+                    <td class="cell1">出生日期</td>
+                    <td><input class="cell2" type="date" name="userdata" required /></td>
+                </tr>
+                <tr>
+                    <td  class="cell1" align="right" valign="top">基本情况</td>
+                    <td>
+                        <textarea name="userbasixinfo" rows="5" cols="50"></textarea></td>
+                </tr>
+                <tr>
+                    <td  class="cell4" colspan="3" align="left" height="20">
+                        <input type="checkbox" name="accept" value="yes" />
+                        我已仔细阅读并同意接受用户使用协议    </td>
+                </tr>
+            </table>
+            <div class="button-wrapper">
+                <input class="cell3" type="submit" value="确定" onclick="validate()"/>
+                <input class="cell3" type="button" value="取消" onclick="cancelFunction()"/> <!-- 使用type="button"避免默认提交表单 -->
+            </div>
+            <!-- 添加用于错误提示的元素 -->
+            <div id="errorMessages" class="error-messages"></div>
+        </form>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
